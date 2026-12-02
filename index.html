@@ -918,6 +918,215 @@
           ],
         },
 
+        "Desenvolvimento Web com Flask": {
+          questoes: [
+            {
+              textoBase:
+                'Em um projeto Flask, um desenvolvedor escreveu o código abaixo e um colega perguntou o que significa a linha que começa com @:\n\n@app.route("/sobre")\ndef sobre():\n    return "Sobre nós"',
+              pergunta: 'Em Python, a linha @app.route("/sobre") é:',
+              opcoes: [
+                "Um comentário especial, ignorado pelo interpretador, usado apenas para documentar a rota.",
+                "Uma importação de módulo que carrega a rota /sobre durante a inicialização.",
+                "Um decorator: uma função que recebe outra função e a estende ou registra; aqui, ela associa a URL /sobre à função sobre.",
+                "Uma herança de classes entre o objeto app e a função sobre.",
+              ],
+              respostaCorreta: 2,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                'Em um sistema de cadastro, foi definida a seguinte rota para exibir os dados de um usuário:\n\n@app.route("/usuarios/<int:user_id>")\ndef ver_usuario(user_id):\n    return f"Usuário {user_id}"\n\nUm usuário digita no navegador o endereço /usuarios/abc.',
+              pergunta: "O comportamento esperado da aplicação é:",
+              opcoes: [
+                'O Flask retorna automaticamente 404 (não encontrado), pois o conversor int não aceita o valor "abc".',
+                "A aplicação é encerrada com erro interno do servidor (500).",
+                'A função ver_usuario é executada e exibe "Usuário abc".',
+                "A função ver_usuario é executada com user_id igual a 0.",
+              ],
+              respostaCorreta: 0,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Uma equipe percebeu que o projeto funciona na máquina de um desenvolvedor, mas falha na máquina de outro, pois cada um tem versões diferentes das bibliotecas instaladas globalmente.",
+              pergunta:
+                "Qual é a prática recomendada para evitar esse problema?",
+              opcoes: [
+                "Instalar todas as bibliotecas globalmente e anotar as versões em uma planilha compartilhada.",
+                "Copiar a pasta site-packages de uma máquina para a outra a cada alteração.",
+                "Usar sempre a versão mais recente de cada biblioteca, sem registrar nada.",
+                "Criar um ambiente virtual por projeto (python -m venv) e registrar as dependências em um requirements.txt (pip freeze > requirements.txt), instalando-as com pip install -r requirements.txt.",
+              ],
+              respostaCorreta: 3,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                'Uma view de listagem de produtos lê o número da página assim:\n\npagina = int(request.args.get("pagina"))\n\nUm usuário acessa o endereço /produtos, sem informar o parâmetro pagina na URL.',
+              pergunta:
+                "O que acontece e qual é a forma mais adequada de tratar essa situação?",
+              opcoes: [
+                "O Flask atribui automaticamente o valor 0 e a página funciona normalmente.",
+                'request.args.get retorna None e int(None) gera um TypeError (erro 500); o mais adequado é usar request.args.get("pagina", 1, type=int), definindo valor padrão e conversão segura.',
+                "O Flask retorna 404 automaticamente, portanto nenhum tratamento é necessário.",
+                'É lançado um KeyError; a solução é trocar request.args por request.form.',
+              ],
+              respostaCorreta: 1,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Para agilizar o login, um desenvolvedor decidiu guardar na sessão do Flask (session) o e-mail e a senha do usuário, argumentando que, por ser assinada com a SECRET_KEY, a sessão seria um local seguro para qualquer informação.",
+              pergunta: "Sobre a sessão no Flask, é correto afirmar que:",
+              opcoes: [
+                "A sessão é criptografada, impedindo que o usuário leia ou altere seu conteúdo; a decisão do desenvolvedor está correta.",
+                "A sessão dispensa a configuração da SECRET_KEY, que é usada apenas para criptografar o banco de dados.",
+                "A sessão é armazenada exclusivamente no servidor e nunca é enviada ao navegador, por isso pode guardar qualquer dado.",
+                "A sessão é um cookie assinado, mas não criptografado: o usuário pode ler seu conteúdo, mas não alterá-lo sem a SECRET_KEY. Por isso, devem ser guardados apenas identificadores, nunca senhas ou dados sensíveis.",
+              ],
+              respostaCorreta: 3,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Em um formulário de cadastro enviado por POST, a view processa os dados, grava o usuário no banco e, em seguida, renderiza diretamente o template de sucesso. Ao pressionar F5, o navegador pergunta se deseja reenviar o formulário e, se o usuário confirma, o cadastro é duplicado.",
+              pergunta: "Qual é a solução padrão para esse problema?",
+              opcoes: [
+                "Após processar o POST com sucesso, redirecionar o navegador para uma rota GET com redirect(url_for(...)), seguindo o padrão Post/Redirect/Get.",
+                "Alterar o método do formulário para GET, de modo que os dados sejam enviados pela URL.",
+                "Aumentar o tempo de vida da sessão para que o navegador não peça confirmação.",
+                "Chamar render_template duas vezes seguidas na mesma view.",
+              ],
+              respostaCorreta: 0,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Observe a função abaixo, utilizada em uma aplicação web:\n\ndef adicionar_item(item, carrinho=[]):\n    carrinho.append(item)\n    return carrinho\n\nA função é chamada sem o segundo argumento em requisições de usuários diferentes e, com o tempo, os itens de um usuário passam a aparecer no carrinho de outro.",
+              pergunta:
+                "Assinale a alternativa que explica corretamente o problema e sua correção:",
+              opcoes: [
+                "O Python cria uma nova lista a cada chamada, mas o Flask compartilha as listas entre requisições; a correção é desativar o servidor de desenvolvimento.",
+                "O método append não funciona em listas recebidas como parâmetro; a correção é usar apenas o operador +.",
+                "O valor padrão é avaliado uma única vez, na definição da função, e a mesma lista é compartilhada entre as chamadas; a correção é usar carrinho=None e criar uma nova lista dentro da função quando necessário.",
+                "O problema ocorre porque listas não podem ser retornadas por funções; a correção é retornar uma tupla.",
+              ],
+              respostaCorreta: 2,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Uma biblioteca digital lista 100 livros por página e, para cada livro, exibe o nome do autor acessando livro.autor.nome. Ao ativar SQLALCHEMY_ECHO = True, a equipe percebeu que a página dispara 101 consultas ao banco de dados, o que a deixa lenta.",
+              pergunta:
+                "O problema identificado e a solução adequada são, respectivamente:",
+              opcoes: [
+                "Ausência de migrações; resolve-se executando flask db upgrade.",
+                "Excesso de validação dos dados; resolve-se removendo os validadores dos formulários.",
+                "Falta de pool de conexões; resolve-se aumentando o pool_size para 101 conexões.",
+                "Problema N+1 (uma consulta para a lista e uma para cada autor); resolve-se carregando os autores junto com os livros, com joinedload ou selectinload.",
+              ],
+              respostaCorreta: 3,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Uma API de tarefas construída com Flask possui uma rota que cria uma nova tarefa a partir dos dados recebidos e devolve o recurso criado ao cliente. Outra rota deve responder quando uma tarefa solicitada não existe.",
+              pergunta:
+                "Sobre as respostas de uma API em Flask, é correto afirmar que:",
+              opcoes: [
+                "Retornar str(dados) é equivalente a usar jsonify, pois ambos definem o cabeçalho Content-Type como application/json.",
+                "jsonify converte os dados para JSON e define o Content-Type como application/json; a criação de um recurso costuma retornar o status 201, e um recurso inexistente, o status 404.",
+                "O status 201 indica que o recurso não foi encontrado, e o 404 indica que ele foi criado com sucesso.",
+                "Em APIs o código de status é irrelevante, pois o cliente lê apenas o corpo da resposta.",
+              ],
+              respostaCorreta: 1,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Um visitante de um blog envia o seguinte comentário: <script>alert(1)</script>. O template que exibe os comentários utiliza apenas {{ comentario }}, sem aplicar nenhum filtro.",
+              pergunta:
+                "Considerando o comportamento padrão do Jinja2 em templates HTML, o que acontece?",
+              opcoes: [
+                "O script é executado no navegador de todos os visitantes, pois o Jinja2 nunca altera o conteúdo das variáveis.",
+                "O Flask bloqueia o envio do comentário, pois detecta automaticamente tags HTML nos formulários.",
+                "O Jinja2 aplica escape automático, convertendo caracteres como < e > em entidades HTML; o comentário é exibido como texto e o script não é executado.",
+                "O Jinja2 remove o comentário inteiro do banco de dados antes de exibi-lo.",
+              ],
+              respostaCorreta: 2,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Em um aplicativo de lista de tarefas, todas as rotas exigem login. Um usuário autenticado percebeu que, ao trocar o número na URL /tarefas/42/editar para /tarefas/43/editar, conseguia visualizar e alterar a tarefa de outra pessoa.",
+              pergunta: "A falha descrita e a forma correta de corrigi-la são:",
+              opcoes: [
+                "Ataque de força bruta; a correção é aplicar rate limit de 5 tentativas por minuto na rota de edição.",
+                "Falha de autorização (IDOR); a correção é verificar, em toda edição ou exclusão, se o recurso pertence ao usuário logado (tarefa.usuario_id == current_user.id), retornando 403 ou 404 caso contrário.",
+                "Falha de autenticação; a correção é exigir que o usuário faça login novamente a cada requisição.",
+                "Ataque de XSS; a correção é remover o filtro | safe dos templates.",
+              ],
+              respostaCorreta: 1,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                'Uma aplicação Flask utiliza a extensão Flask-Login. A rota /painel deve ser acessada apenas por usuários autenticados:\n\n@app.route("/painel")\n@login_required\ndef painel():\n    return render_template("painel.html", nome=current_user.nome)',
+              pergunta: "Sobre o funcionamento desse código, é correto afirmar que:",
+              opcoes: [
+                "O @login_required, colocado abaixo do @app.route, redireciona usuários não autenticados para a view configurada em login_view; dentro da view, current_user dá acesso ao usuário autenticado da sessão.",
+                "O @login_required consulta o banco de dados e valida a senha do usuário a cada requisição.",
+                "O current_user só existe durante a requisição em que o usuário envia a senha e deixa de existir nas requisições seguintes.",
+                "O Flask-Login dispensa a SECRET_KEY e a sessão, pois guarda o estado de login apenas no navegador, sem assinatura.",
+              ],
+              respostaCorreta: 0,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                'Uma equipe vai publicar seu sistema Flask na internet e propõe manter o comando "flask run" com o modo debug ativado em um servidor público, argumentando que "assim funciona igual à máquina de todos os desenvolvedores".',
+              pergunta:
+                "Sobre a publicação de aplicações Flask em produção, é correto afirmar que:",
+              opcoes: [
+                "O servidor de desenvolvimento do Flask é adequado para produção, desde que o debug permaneça ativado para facilitar a identificação de erros.",
+                "Em produção, o Nginx deve ser dispensado, pois o Flask já gerencia sozinho certificados, balanceamento e arquivos estáticos.",
+                "A configuração de produção deve ser escrita diretamente no código-fonte, para que seja igual à de desenvolvimento.",
+                "Em produção, deve-se usar um servidor WSGI como o Gunicorn, geralmente atrás de um proxy reverso como o Nginx, com o debug desativado e as configurações sensíveis em variáveis de ambiente.",
+              ],
+              respostaCorreta: 3,
+              pontuacao: 2.0,
+            },
+            {
+              textoBase:
+                "Uma equipe estuda boas práticas de banco de dados, testes e segurança em um sistema Flask que utiliza SQLAlchemy, Flask-Migrate e Flask-WTF.",
+              pergunta:
+                'Analise os itens sobre essas práticas:\nI. Consultas feitas com métodos do SQLAlchemy, como Usuario.query.filter_by(email=email), são parametrizadas, o que protege contra SQL injection.\nII. O comando db.create_all() altera automaticamente as tabelas já existentes quando um modelo ganha uma nova coluna, dispensando as migrações.\nIII. O test_client() permite simular requisições HTTP à aplicação sem iniciar um servidor, sendo útil em testes automatizados.\nIV. O token CSRF impede que um site malicioso faça o navegador de um usuário autenticado enviar um formulário forjado, pois o atacante não consegue conhecer o token válido.\n\nEstão corretos:',
+              opcoes: [
+                "Apenas I e III",
+                "Apenas I, III e IV",
+                "Apenas II e IV",
+                "Todos os itens (I, II, III e IV)",
+              ],
+              respostaCorreta: 1,
+              pontuacao: 4.5,
+            },
+            {
+              textoBase:
+                "Uma auditoria de segurança em um sistema Flask em produção encontrou os seguintes problemas: as senhas dos usuários estão gravadas no banco em texto puro; algumas consultas SQL são montadas concatenando o texto digitado pelo usuário; os formulários não possuem token CSRF; o modo debug está ativado no servidor; e a SECRET_KEY está escrita no código, que é versionado no Git.",
+              pergunta:
+                "Analise os itens sobre os problemas encontrados e suas defesas:\nI. Quem obtém a SECRET_KEY consegue forjar sessões de qualquer usuário; por isso, ela deve ficar em variável de ambiente e nunca no repositório Git.\nII. O modo debug pode permanecer ativo em produção, pois apenas exibe mensagens de erro mais detalhadas, sem riscos ao servidor.\nIII. As senhas devem ser armazenadas apenas como hash com salt, usando funções como generate_password_hash e check_password_hash.\nIV. Montar SQL concatenando o texto digitado pelo usuário é seguro, desde que o campo do formulário HTML tenha o atributo required.\n\nEstão corretos:",
+              opcoes: [
+                "Apenas II e IV",
+                "Todos os itens (I, II, III e IV)",
+                "Apenas I e III",
+                "Apenas I, II e IV",
+              ],
+              respostaCorreta: 2,
+              pontuacao: 4.5,
+            },
+          ],
+          },
+
         "Programação para Aplicativos Móveis - React Native": {
           questoes: [
             {
@@ -1292,191 +1501,7 @@
             },
           ],
         },
-        "Programação Web 1": {
-          questoes: [
-            {
-              textoBase:
-                "Para que o navegador interprete corretamente o código de uma página e saiba qual versão da linguagem de marcação está sendo utilizada, é necessário declarar uma instrução específica na primeira linha do arquivo, antes mesmo da tag <html>.",
-              pergunta:
-                "(HTML) Qual é a declaração correta para documentos HTML5?",
-              opcoes: [
-                "<!DOCTYPE xml>",
-                "<!DOCTYPE html>",
-                "<include html5>",
-                "<meta charset='html5'>",
-              ],
-              respostaCorreta: 1,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "A Web Semântica é um conceito fundamental para acessibilidade e SEO (Otimização para Mecanismos de Busca). O HTML5 introduziu tags que descrevem o significado do conteúdo, não apenas sua aparência.",
-              pergunta:
-                "(HTML Semântico) Qual das tags abaixo NÃO é considerada uma tag semântica de estrutura?",
-              opcoes: ["<header>", "<footer>", "<div>", "<article>"],
-              respostaCorreta: 2,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "A principal característica da Web é a capacidade de conectar documentos através de hiperlinks. A tag <a> (âncora) é usada para criar esses links, mas ela precisa de um atributo essencial para saber o destino da navegação.",
-              pergunta:
-                "(HTML Atributos) Qual atributo da tag <a> define a URL de destino do link?",
-              opcoes: ["src", "link", "target", "href"],
-              respostaCorreta: 3,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "O CSS (Cascading Style Sheets) permite selecionar elementos HTML para aplicar estilos visuais. Existem diferentes formas de selecionar elementos, sendo os seletores de ID e Classe os mais comuns.",
-              pergunta:
-                "(CSS Seletores) Qual a sintaxe correta para selecionar um elemento que possui o atributo id='menu' no CSS?",
-              opcoes: [".menu", "#menu", "*menu", "@menu"],
-              respostaCorreta: 1,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "O 'Box Model' (Modelo de Caixa) é o conceito central do layout em CSS. Ele define como as larguras, alturas, margens e preenchimentos interagem para determinar o tamanho final de um elemento na tela.",
-              pergunta:
-                "(CSS Box Model) Qual propriedade define o espaço interno entre o conteúdo do elemento e sua borda?",
-              opcoes: ["margin", "border", "padding", "outline"],
-              respostaCorreta: 2,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "Para incluir estilos CSS em uma página HTML, a prática recomendada é utilizar arquivos externos. Isso facilita a manutenção e o cache do navegador.",
-              pergunta:
-                "(CSS Inclusão) Qual tag HTML é usada no <head> para vincular um arquivo CSS externo?",
-              opcoes: [
-                "<style src='estilo.css'>",
-                "<css link='estilo.css'>",
-                "<script href='estilo.css'>",
-                "<link rel='stylesheet' href='estilo.css'>",
-              ],
-              respostaCorreta: 3,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "O JavaScript é a linguagem de programação que traz interatividade para a web. Para manipular o conteúdo da página após o carregamento, o JS utiliza uma interface de programação que representa a estrutura HTML como uma árvore de objetos.",
-              pergunta:
-                "(JavaScript Conceitos) Qual é a sigla da interface que permite ao JavaScript acessar e manipular o HTML?",
-              opcoes: ["API", "DOM (Document Object Model)", "JSON", "XML"],
-              respostaCorreta: 1,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "Desde o ECMAScript 6 (ES6), o JavaScript introduziu novas formas de declarar variáveis além do antigo 'var', oferecendo melhor controle de escopo e imutabilidade.",
-              pergunta:
-                "(JavaScript Variáveis) Qual palavra-chave é usada para declarar uma variável cujo valor NÃO deve ser reatribuído (uma constante)?",
-              opcoes: ["let", "var", "const", "static"],
-              respostaCorreta: 2,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "Interatividade web frequentemente depende de 'escutar' ações do usuário, como cliques, movimentos do mouse ou envio de formulários.",
-              pergunta:
-                "(JavaScript Eventos) Qual método é utilizado para anexar um manipulador de eventos a um elemento HTML via JavaScript?",
-              opcoes: [
-                "element.onClick = function",
-                "element.addEventListener('click', function)",
-                "element.listen('click')",
-                "element.handleEvent('click')",
-              ],
-              respostaCorreta: 1,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "Frequentemente precisamos buscar elementos específicos no HTML para alterar seu texto ou estilo via script. Existe um método clássico para recuperar um único elemento baseando-se em seu identificador único.",
-              pergunta:
-                "(JavaScript DOM) Qual comando seleciona o elemento <div id='resultado'></div>?",
-              opcoes: [
-                "document.querySelector('.resultado')",
-                "document.getElementByClass('resultado')",
-                "document.getElementById('resultado')",
-                "document.tags('resultado')",
-              ],
-              respostaCorreta: 2,
-              pontuacao: 5,
-            },
-            {
-              textoBase:
-                "Formulários são a principal forma de envio de dados do usuário para o servidor. A configuração correta das tags e atributos é vital para o funcionamento e acessibilidade.",
-              pergunta:
-                "Analise os itens sobre Formulários HTML:\nI. A tag <label> melhora a acessibilidade e deve ser associada a um input via atributo 'for' ou aninhamento.\nII. O atributo 'type' no <input> define se ele será texto, senha, checkbox, etc.\nIII. O método 'POST' envia dados visíveis na URL, sendo ideal para senhas.\nIV. O atributo 'required' impede o envio do formulário se o campo estiver vazio.\n\nEstão corretos:",
-              opcoes: [
-                "Apenas I e II",
-                "Apenas I, II e IV",
-                "Apenas II e III",
-                "I, II, III e IV",
-              ],
-              respostaCorreta: 1,
-              pontuacao: 10,
-            },
-            {
-              textoBase:
-                "A 'Cascata' e a 'Especificidade' determinam qual regra CSS será aplicada quando houver conflito de estilos (ex: duas regras pintando o mesmo botão de cores diferentes).",
-              pergunta:
-                "Analise os itens sobre Especificidade CSS:\nI. Um seletor de ID (#header) tem peso maior que um seletor de Classe (.header).\nII. Estilos inline (no atributo style='') têm prioridade sobre estilos em arquivos externos.\nIII. O uso de !important deve ser evitado, pois sobrescreve quase todas as prioridades, dificultando a manutenção.\nIV. O seletor universal (*) tem a maior prioridade de todas.\n\nEstão corretos:",
-              opcoes: [
-                "Apenas I e II",
-                "Apenas III e IV",
-                "Apenas I, II e III",
-                "Todos os itens",
-              ],
-              respostaCorreta: 2,
-              pontuacao: 10,
-            },
-            {
-              textoBase:
-                "O layout moderno na web depende fortemente do Flexbox e do CSS Grid. O Flexbox é unidimensional (linha ou coluna) e resolve problemas antigos de alinhamento.",
-              pergunta:
-                "Analise os itens sobre CSS Flexbox:\nI. 'display: flex' transforma o elemento em um contêiner flexível.\nII. 'justify-content' alinha os itens ao longo do eixo principal (ex: horizontal).\nIII. 'align-items' alinha os itens ao longo do eixo transversal (ex: vertical).\nIV. 'flex-direction: column' muda o eixo principal para vertical.\n\nEstão corretos:",
-              opcoes: [
-                "Apenas I e II",
-                "Apenas III e IV",
-                "Apenas I, II e III",
-                "Todos os itens (I, II, III e IV)",
-              ],
-              respostaCorreta: 3,
-              pontuacao: 10,
-            },
-            {
-              textoBase:
-                "O JavaScript roda no lado do cliente (navegador) e possui características específicas de tipagem e execução.",
-              pergunta:
-                "Analise os itens sobre a linguagem JavaScript:\nI. JavaScript é uma linguagem de tipagem fraca e dinâmica (o tipo da variável pode mudar).\nII. 'NaN' (Not a Number) é um valor especial retornado quando uma operação matemática falha.\nIII. '==' compara apenas valor (faz coerção de tipo), enquanto '===' compara valor e tipo.\nIV. Arrays em JavaScript têm tamanho fixo e não podem crescer dinamicamente.\n\nEstão corretos:",
-              opcoes: [
-                "Apenas I e II",
-                "Apenas I, II e III",
-                "Apenas III e IV",
-                "Todos os itens",
-              ],
-              respostaCorreta: 1,
-              pontuacao: 10,
-            },
-            {
-              textoBase:
-                "Entender como o navegador processa e renderiza a página é crucial para otimizar a experiência do usuário, especialmente o carregamento de scripts.",
-              pergunta:
-                "Analise os itens sobre Integração HTML/JS:\nI. Colocar a tag <script> no final do <body> (antes do fechamento) é uma prática comum para não bloquear a renderização visual.\nII. O atributo 'defer' na tag script faz com que ele seja executado apenas após o HTML ser analisado (parsed).\nIII. Se o JavaScript tentar acessar um elemento DOM que ainda não foi renderizado, ocorrerá um erro ou retornará null.\nIV. É impossível incluir JavaScript diretamente no HTML; ele deve estar sempre em arquivos .js separados.\n\nEstão corretos:",
-              opcoes: [
-                "Apenas I e II",
-                "Apenas I, II e III",
-                "Apenas III e IV",
-                "Todos os itens",
-              ],
-              respostaCorreta: 1,
-              pontuacao: 10,
-            },
-          ],
-        },
-      };
+        
 
       // ============================================================================
       // FIM DAS QUESTÕES
